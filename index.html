@@ -7,7 +7,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+
 <title>A2Z Technical Institute Result Portal</title>
+
 
 
 <style>
@@ -22,6 +24,7 @@ body{
 }
 
 
+
 .header{
 
     background:#d71920;
@@ -29,6 +32,7 @@ body{
     padding:25px;
 
 }
+
 
 
 .logo{
@@ -46,13 +50,13 @@ body{
     width:90%;
     max-width:500px;
     margin:40px auto;
-    padding:25px;
+    padding:30px;
 
     background:#f5f5f5;
 
     border-radius:15px;
 
-    box-shadow:0px 0px 10px #ccc;
+    box-shadow:0 0 10px #ccc;
 
 }
 
@@ -61,7 +65,6 @@ body{
 input{
 
     width:90%;
-
     padding:12px;
 
     font-size:16px;
@@ -88,9 +91,9 @@ button{
 
     border-radius:8px;
 
-    cursor:pointer;
-
     font-size:16px;
+
+    cursor:pointer;
 
 }
 
@@ -107,7 +110,6 @@ button:hover{
 #result{
 
     width:90%;
-
     max-width:700px;
 
     margin:30px auto;
@@ -122,7 +124,7 @@ button:hover{
 
     padding:30px;
 
-    text-align:center;
+    color:black;
 
 }
 
@@ -176,10 +178,13 @@ td,th{
 </style>
 
 
+
 </head>
 
 
+
 <body>
+
 
 
 
@@ -207,13 +212,19 @@ td,th{
 <h2>Check Your Result</h2>
 
 
+
 <input 
-type="text" 
+
+type="text"
+
 id="admission"
+
 placeholder="Enter Admission Number">
 
 
+
 <br>
+
 
 
 <button onclick="searchResult()">
@@ -223,6 +234,7 @@ Search Result
 </button>
 
 
+
 </div>
 
 
@@ -230,7 +242,6 @@ Search Result
 
 
 <div id="result">
-
 
 </div>
 
@@ -250,18 +261,20 @@ Search Result
 
 
 
-<!-- PDF Library -->
+<!-- PDF Download Library -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 
 
-<!-- Main JavaScript -->
+<!-- Main JS -->
 
 <script src="script.js"></script>
 
 
 
+
 </body>
+
 
 </html>
