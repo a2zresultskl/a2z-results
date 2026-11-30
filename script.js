@@ -1,7 +1,6 @@
 const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvlrpdF5_nI0geq4NVaSRIExN63Ic_y1PBU7iHrDXXzELi6_S8YhrUK9u_PpKi_4MP28UMV8gcv8Bv/pub?output=csv";
 
 
-
 function searchResult(){
 
     let admission = document.getElementById("admission").value.trim();
@@ -15,7 +14,6 @@ function searchResult(){
     }
 
 
-
     fetch(sheetURL)
 
     .then(response => response.text())
@@ -23,9 +21,9 @@ function searchResult(){
     .then(data => {
 
 
-        let rows = data.split("\n");
+        let rows = data.split(/\r?\n/);
 
-        let results = [];
+        let result = [];
 
 
 
@@ -39,10 +37,10 @@ function searchResult(){
 
 
 
-            if(col[1].trim() === admission){
+            if(col.length >= 7 && col[1].trim() === admission){
 
 
-                results.push({
+                result.push({
 
                     slno: col[0],
                     name: col[2],
@@ -61,10 +59,13 @@ function searchResult(){
 
 
 
-        if(results.length === 0){
+        if(result.length === 0){
+
 
             document.getElementById("result").innerHTML =
+
             "<h3>No Result Found</h3>";
+
 
             return;
 
@@ -90,16 +91,14 @@ function searchResult(){
         <hr>
 
 
-        <p><b>Name:</b> ${results[0].name}</p>
+        <p><b>Name:</b> ${result[0].name}</p>
 
         <p><b>Admission Number:</b> ${admission}</p>
 
-        <p><b>Course:</b> ${results[0].course}</p>
+        <p><b>Course:</b> ${result[0].course}</p>
 
-        <p><b>Exam Date:</b> ${results[0].date}</p>
+        <p><b>Exam Date:</b> ${result[0].date}</p>
 
-
-        <br>
 
 
         <table border="1" width="100%" cellspacing="0">
@@ -120,7 +119,7 @@ function searchResult(){
 
 
 
-        results.forEach(item=>{
+        result.forEach(item=>{
 
 
             output += `
@@ -153,16 +152,6 @@ function searchResult(){
         </div>
 
 
-        <br>
-
-
-        <button onclick="downloadResult()">
-
-        Download Result
-
-        </button>
-
-
         `;
 
 
@@ -170,90 +159,16 @@ function searchResult(){
         document.getElementById("result").innerHTML = output;
 
 
+
     })
 
     .catch(error=>{
 
-        alert("Result loading error");
-
         console.log(error);
 
+        alert("Unable to load result");
+
     });
-
-
-}
-
-
-
-
-
-
-
-function downloadResult(){
-
-
-    let element = document.getElementById("downloadArea");
-
-
-    if(!element){
-
-        alert("Result not available");
-
-        return;
-
-    }
-
-
-
-    let options = {
-
-
-        margin:10,
-
-
-        filename:"A2Z_Result.pdf",
-
-
-        image:{
-
-            type:"jpeg",
-
-            quality:1
-
-        },
-
-
-        html2canvas:{
-
-            scale:2,
-
-            backgroundColor:"#ffffff"
-
-        },
-
-
-        jsPDF:{
-
-            unit:"mm",
-
-            format:"a4",
-
-            orientation:"portrait"
-
-        }
-
-
-    };
-
-
-
-    html2pdf()
-
-    .set(options)
-
-    .from(element)
-
-    .save();
 
 
 
