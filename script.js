@@ -14,7 +14,6 @@ function searchResult(){
     }
 
 
-
     fetch(sheetURL)
 
     .then(response => response.text())
@@ -62,12 +61,10 @@ function searchResult(){
 
         if(results.length === 0){
 
-
             document.getElementById("result").innerHTML =
             "<h3>No Result Found</h3>";
 
             return;
-
 
         }
 
@@ -182,7 +179,6 @@ function searchResult(){
 
 
 
-
 function downloadResult(){
 
 
@@ -190,63 +186,71 @@ function downloadResult(){
 
 
 
-    if(element == null){
+    if(!element){
 
-
-        alert("Result not available");
-
+        alert("Result not found");
         return;
 
-
     }
+
+
+
+    let copy = element.cloneNode(true);
+
+
+
+    copy.style.background = "#ffffff";
+    copy.style.color = "#000000";
+    copy.style.width = "700px";
+    copy.style.padding = "30px";
+    copy.style.display = "block";
+
+
+
+    let temp = document.createElement("div");
+
+    temp.appendChild(copy);
+
+    document.body.appendChild(temp);
 
 
 
     let options = {
 
 
-        margin: 10,
+        margin:10,
 
 
-        filename: "A2Z_Exam_Result.pdf",
-
+        filename:"A2Z_Exam_Result.pdf",
 
 
         image:{
-
 
             type:"jpeg",
 
             quality:1
 
-
         },
-
 
 
         html2canvas:{
 
+            scale:2,
 
-            scale:3,
+            backgroundColor:"#ffffff",
 
-            useCORS:true,
-
-            allowTaint:true
-
+            useCORS:true
 
         },
 
 
-
         jsPDF:{
-
 
             unit:"mm",
 
             format:"a4",
 
             orientation:"portrait"
-
 
         }
 
@@ -255,20 +259,19 @@ function downloadResult(){
 
 
 
-    setTimeout(()=>{
+    html2pdf()
 
+    .set(options)
 
-        html2pdf()
+    .from(copy)
 
-        .set(options)
+    .save()
 
-        .from(element)
+    .then(()=>{
 
-        .save();
+        document.body.removeChild(temp);
 
-
-
-    },1000);
+    });
 
 
 
