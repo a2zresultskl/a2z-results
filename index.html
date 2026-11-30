@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 
-<title>A2Z Technical Institute - Result Portal</title>
+<meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A2Z Technical Institute Result Portal</title>
 
 
 <style>
@@ -14,12 +16,10 @@ body{
 
     margin:0;
     font-family:Arial, sans-serif;
-    background:white;
-    color:#333;
+    background:#ffffff;
     text-align:center;
 
 }
-
 
 
 .header{
@@ -29,7 +29,6 @@ body{
     padding:25px;
 
 }
-
 
 
 .logo{
@@ -44,13 +43,16 @@ body{
 
 .container{
 
-    margin:40px auto;
-    padding:30px;
     width:90%;
     max-width:500px;
+    margin:40px auto;
+    padding:25px;
+
     background:#f5f5f5;
+
     border-radius:15px;
-    box-shadow:0 0 10px #ccc;
+
+    box-shadow:0px 0px 10px #ccc;
 
 }
 
@@ -59,10 +61,14 @@ body{
 input{
 
     width:90%;
+
     padding:12px;
+
     font-size:16px;
-    border:1px solid #ccc;
+
     border-radius:8px;
+
+    border:1px solid #aaa;
 
 }
 
@@ -71,13 +77,20 @@ input{
 button{
 
     margin-top:15px;
+
     padding:12px 30px;
+
     background:#d71920;
+
     color:white;
+
     border:none;
+
     border-radius:8px;
-    font-size:16px;
+
     cursor:pointer;
+
+    font-size:16px;
 
 }
 
@@ -85,7 +98,7 @@ button{
 
 button:hover{
 
-    background:#a00000;
+    background:#990000;
 
 }
 
@@ -93,13 +106,23 @@ button:hover{
 
 #result{
 
-    margin:30px auto;
     width:90%;
-    max-width:650px;
+
+    max-width:700px;
+
+    margin:30px auto;
+
+}
+
+
+
+#downloadArea{
+
     background:white;
-    padding:25px;
-    border-radius:10px;
-    box-shadow:0 0 10px #ddd;
+
+    padding:30px;
+
+    text-align:center;
 
 }
 
@@ -108,7 +131,10 @@ button:hover{
 table{
 
     width:100%;
+
     border-collapse:collapse;
+
+    margin-top:20px;
 
 }
 
@@ -117,6 +143,7 @@ table{
 th{
 
     background:#d71920;
+
     color:white;
 
 }
@@ -125,7 +152,8 @@ th{
 
 td,th{
 
-    border:1px solid #999;
+    border:1px solid black;
+
     padding:10px;
 
 }
@@ -135,12 +163,14 @@ td,th{
 .footer{
 
     margin-top:40px;
+
     background:#d71920;
+
     color:white;
+
     padding:15px;
 
 }
-
 
 
 </style>
@@ -162,7 +192,7 @@ td,th{
 <h1>A2Z Technical Institute</h1>
 
 
-<p>ISO Examination Results Portal</p>
+<p>ISO Examination Result Portal</p>
 
 
 </div>
@@ -201,6 +231,7 @@ Search Result
 
 <div id="result">
 
+
 </div>
 
 
@@ -209,7 +240,9 @@ Search Result
 
 <div class="footer">
 
+
 © 2026 A2Z Technical Institute
+
 
 </div>
 
@@ -222,6 +255,7 @@ Search Result
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 
+
 <!-- Main JavaScript -->
 
 <script src="script.js"></script>
@@ -229,6 +263,5 @@ Search Result
 
 
 </body>
-
 
 </html>
