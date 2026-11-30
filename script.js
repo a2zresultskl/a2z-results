@@ -1,174 +1,186 @@
-const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvlrpdF5_nI0geq4NVaSRIExN63Ic_y1PBU7iHrDXXzELi6_S8YhrUK9u_PpKi_4MP28UMV8gcv8Bv/pub?output=csv";
+const sheetURL = "YOUR_GOOGLE_SHEET_CSV_LINK";
 
 
 function searchResult(){
 
-    let admission = document.getElementById("admission").value.trim();
+let admission = document.getElementById("admission").value.trim();
 
+if(admission==""){
+alert("Enter Admission Number");
+return;
+}
 
-    if(admission === ""){
 
-        alert("Enter Admission Number");
-        return;
+fetch(sheetURL)
 
-    }
+.then(res=>res.text())
 
+.then(data=>{
 
-    fetch(sheetURL)
 
-    .then(response => response.text())
+let rows=data.split("\n");
 
-    .then(data => {
+let result=[];
 
 
-        let rows = data.split(/\r?\n/);
+rows.forEach((row,index)=>{
 
-        let result = [];
+if(index==0) return;
 
+let col=row.split(",");
 
 
-        rows.forEach((row,index)=>{
+if(col[1].trim()==admission){
 
+result.push({
 
-            if(index === 0) return;
+slno:col[0],
+name:col[2],
+course:col[3],
+date:col[4],
+subject:col[5],
+status:col[6]
 
+});
 
-            let col = row.split(",");
+}
 
+});
 
 
-            if(col.length >= 7 && col[1].trim() === admission){
 
+if(result.length==0){
 
-                result.push({
+document.getElementById("result").innerHTML="No Result Found";
 
-                    slno: col[0],
-                    name: col[2],
-                    course: col[3],
-                    date: col[4],
-                    subject: col[5],
-                    status: col[6]
+return;
 
-                });
+}
 
 
-            }
 
+let html=`
 
-        });
+<div id="downloadArea">
 
+<h2>A2Z Technical Institute</h2>
 
+<h3>ISO Examination Result</h3>
 
-        if(result.length === 0){
+<p><b>Name:</b> ${result[0].name}</p>
 
+<p><b>Admission No:</b> ${admission}</p>
 
-            document.getElementById("result").innerHTML =
+<p><b>Course:</b> ${result[0].course}</p>
 
-            "<h3>No Result Found</h3>";
+<p><b>Date:</b> ${result[0].date}</p>
 
 
-            return;
+<table border="1" width="100%">
 
-        }
+<tr>
 
+<th>Sl No</th>
+<th>Subject</th>
+<th>Result</th>
 
+</tr>
 
+`;
 
-        let output = `
 
+result.forEach(r=>{
 
-        <div id="downloadArea">
+html+=`
 
+<tr>
 
-        <img src="logo.png" width="90">
+<td>${r.slno}</td>
 
+<td>${r.subject}</td>
 
-        <h2>A2Z Technical Institute</h2>
+<td>${r.status}</td>
 
-        <h3>ISO Examination Result</h3>
+</tr>
 
+`;
 
-        <hr>
+});
 
 
-        <p><b>Name:</b> ${result[0].name}</p>
+html+=`
 
-        <p><b>Admission Number:</b> ${admission}</p>
+</table>
 
-        <p><b>Course:</b> ${result[0].course}</p>
+</div>
 
-        <p><b>Exam Date:</b> ${result[0].date}</p>
 
+<br>
 
+<button onclick="downloadResult()">
 
-        <table border="1" width="100%" cellspacing="0">
+Download Result
 
+</button>
 
-        <tr>
+`;
 
-        <th>Sl No</th>
 
-        <th>Subject</th>
+document.getElementById("result").innerHTML=html;
 
-        <th>Result</th>
 
-        </tr>
+});
 
 
-        `;
+}
 
 
 
-        result.forEach(item=>{
 
 
-            output += `
+function downloadResult(){
 
 
-            <tr>
+let element=document.getElementById("downloadArea");
 
-            <td>${item.slno}</td>
 
-            <td>${item.subject}</td>
+if(!element){
 
-            <td>${item.status}</td>
+alert("No result");
 
-            </tr>
+return;
 
+}
 
-            `;
 
 
-        });
+html2pdf()
 
+.from(element)
 
+.set({
 
-        output += `
+filename:"A2Z_Result.pdf",
 
+margin:10,
 
-        </table>
+html2canvas:{
 
+scale:2
 
-        </div>
+},
 
+jsPDF:{
 
-        `;
+format:"a4",
 
+orientation:"portrait"
 
+}
 
-        document.getElementById("result").innerHTML = output;
+})
 
-
-
-    })
-
-    .catch(error=>{
-
-        console.log(error);
-
-        alert("Unable to load result");
-
-    });
+.save();
 
 
 
