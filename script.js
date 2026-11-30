@@ -1,4 +1,5 @@
-const sheetURL = "YOUR_GOOGLE_SHEET_CSV_LINK";
+const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvlrpdF5_nI0geq4NVaSRIExN63Ic_y1PBU7iHrDXXzELi6_S8YhrUK9u_PpKi_4MP28UMV8gcv8Bv/pub?output=csv";
+
 
 
 function searchResult(){
@@ -98,8 +99,10 @@ function searchResult(){
         <p><b>Exam Date:</b> ${results[0].date}</p>
 
 
+        <br>
 
-        <table border="1" width="100%">
+
+        <table border="1" width="100%" cellspacing="0">
 
 
         <tr>
@@ -122,6 +125,7 @@ function searchResult(){
 
             output += `
 
+
             <tr>
 
             <td>${item.slno}</td>
@@ -131,6 +135,7 @@ function searchResult(){
             <td>${item.status}</td>
 
             </tr>
+
 
             `;
 
@@ -165,6 +170,14 @@ function searchResult(){
         document.getElementById("result").innerHTML = output;
 
 
+    })
+
+    .catch(error=>{
+
+        alert("Result loading error");
+
+        console.log(error);
+
     });
 
 
@@ -184,7 +197,7 @@ function downloadResult(){
 
     if(!element){
 
-        alert("Result not found");
+        alert("Result not available");
 
         return;
 
@@ -192,101 +205,55 @@ function downloadResult(){
 
 
 
-    let pdfContent = `
-
-    <html>
-
-    <head>
-
-    <style>
-
-    body{
-
-        font-family:Arial;
-
-        text-align:center;
-
-    }
+    let options = {
 
 
-    table{
-
-        width:100%;
-
-        border-collapse:collapse;
-
-    }
+        margin:10,
 
 
-    th,td{
-
-        border:1px solid black;
-
-        padding:10px;
-
-    }
+        filename:"A2Z_Result.pdf",
 
 
-    th{
+        image:{
 
-        background:#d71920;
+            type:"jpeg",
 
-        color:white;
+            quality:1
 
-    }
-
-
-    </style>
+        },
 
 
-    </head>
+        html2canvas:{
+
+            scale:2,
+
+            backgroundColor:"#ffffff"
+
+        },
 
 
-    <body>
+        jsPDF:{
+
+            unit:"mm",
+
+            format:"a4",
+
+            orientation:"portrait"
+
+        }
 
 
-    ${element.innerHTML}
-
-
-    </body>
-
-
-    </html>
-
-    `;
+    };
 
 
 
-    let blob = new Blob(
+    html2pdf()
 
-        [pdfContent],
+    .set(options)
 
-        {type:"application/pdf"}
+    .from(element)
 
-    );
-
-
-
-    let url = URL.createObjectURL(blob);
-
-
-
-    let a = document.createElement("a");
-
-
-    a.href = url;
-
-
-    a.download = "A2Z_Result.pdf";
-
-
-    document.body.appendChild(a);
-
-
-    a.click();
-
-
-    document.body.removeChild(a);
+    .save();
 
 
 
