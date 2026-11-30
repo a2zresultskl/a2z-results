@@ -1,12 +1,13 @@
 const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvlrpdF5_nI0geq4NVaSRIExN63Ic_y1PBU7iHrDXXzELi6_S8YhrUK9u_PpKi_4MP28UMV8gcv8Bv/pub?output=csv";
 
 
+
 function searchResult(){
 
     let admission = document.getElementById("admission").value.trim();
 
 
-    if(admission === ""){
+    if(admission==""){
 
         alert("Enter Admission Number");
         return;
@@ -14,40 +15,41 @@ function searchResult(){
     }
 
 
+
     fetch(sheetURL)
 
-    .then(response => response.text())
+    .then(response=>response.text())
 
-    .then(data => {
+    .then(data=>{
 
 
-        let rows = data.split("\n");
+        let rows=data.split("\n");
 
-        let results = [];
+        let results=[];
 
 
 
         rows.forEach((row,index)=>{
 
 
-            if(index === 0) return;
+            if(index==0) return;
 
 
-            let col = row.split(",");
+            let col=row.split(",");
 
 
 
-            if(col[1].trim() === admission){
+            if(col[1].trim()==admission){
 
 
                 results.push({
 
-                    slno: col[0],
-                    name: col[2],
-                    course: col[3],
-                    date: col[4],
-                    subject: col[5],
-                    status: col[6]
+                    slno:col[0],
+                    name:col[2],
+                    course:col[3],
+                    date:col[4],
+                    subject:col[5],
+                    status:col[6]
 
                 });
 
@@ -59,9 +61,10 @@ function searchResult(){
 
 
 
-        if(results.length === 0){
 
-            document.getElementById("result").innerHTML =
+        if(results.length==0){
+
+            document.getElementById("result").innerHTML=
             "<h3>No Result Found</h3>";
 
             return;
@@ -71,7 +74,7 @@ function searchResult(){
 
 
 
-        let output = `
+        let output=`
 
 
         <div id="downloadArea">
@@ -115,6 +118,7 @@ function searchResult(){
         </tr>
 
 
+
         `;
 
 
@@ -122,8 +126,7 @@ function searchResult(){
         results.forEach(item=>{
 
 
-            output += `
-
+            output+=`
 
             <tr>
 
@@ -143,7 +146,7 @@ function searchResult(){
 
 
 
-        output += `
+        output+=`
 
 
         </table>
@@ -167,7 +170,8 @@ function searchResult(){
 
 
 
-        document.getElementById("result").innerHTML = output;
+        document.getElementById("result").innerHTML=output;
+
 
 
     });
@@ -179,99 +183,110 @@ function searchResult(){
 
 
 
+
+
 function downloadResult(){
 
 
-    let element = document.getElementById("downloadArea");
+    let result = document.getElementById("downloadArea").innerHTML;
 
 
 
-    if(!element){
+    let printWindow = window.open("","_blank");
 
-        alert("Result not found");
-        return;
+
+
+    printWindow.document.write(`
+
+    <html>
+
+    <head>
+
+    <title>A2Z Result</title>
+
+
+    <style>
+
+    body{
+
+        font-family:Arial;
+
+        text-align:center;
+
+        padding:30px;
 
     }
 
 
+    img{
 
-    let copy = element.cloneNode(true);
+        width:90px;
 
-
-
-    copy.style.background = "#ffffff";
-    copy.style.color = "#000000";
-    copy.style.width = "700px";
-    copy.style.padding = "30px";
-    copy.style.display = "block";
+    }
 
 
+    table{
 
-    let temp = document.createElement("div");
+        width:100%;
 
-    temp.appendChild(copy);
+        border-collapse:collapse;
 
-    document.body.appendChild(temp);
+        margin-top:20px;
 
-
-
-    let options = {
-
-
-        margin:10,
+    }
 
 
-        filename:"A2Z_Exam_Result.pdf",
+    th{
+
+        background:#d71920;
+
+        color:white;
+
+    }
 
 
-        image:{
+    td,th{
 
-            type:"jpeg",
+        border:1px solid black;
 
-            quality:1
+        padding:10px;
 
-        },
-
-
-        html2canvas:{
-
-            scale:2,
-
-            backgroundColor:"#ffffff",
-
-            useCORS:true
-
-        },
+    }
 
 
-        jsPDF:{
-
-            unit:"mm",
-
-            format:"a4",
-
-            orientation:"portrait"
-
-        }
+    </style>
 
 
-    };
+    </head>
+
+
+    <body>
+
+
+    ${result}
+
+
+    </body>
+
+
+    </html>
+
+
+    `);
 
 
 
-    html2pdf()
+    printWindow.document.close();
 
-    .set(options)
 
-    .from(copy)
 
-    .save()
+    setTimeout(function(){
 
-    .then(()=>{
 
-        document.body.removeChild(temp);
+        printWindow.print();
 
-    });
+
+    },500);
 
 
 
