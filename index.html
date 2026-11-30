@@ -7,37 +7,53 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+
 <style>
 
 body{
+
     margin:0;
-    font-family:Arial;
+    font-family:Arial, sans-serif;
     background:white;
+    color:#333;
     text-align:center;
+
 }
+
 
 
 .header{
+
     background:#d71920;
     color:white;
     padding:25px;
+
 }
+
 
 
 .logo{
+
     width:100px;
     height:100px;
+    object-fit:contain;
+
 }
 
 
+
 .container{
+
     margin:40px auto;
-    padding:25px;
+    padding:30px;
     width:90%;
     max-width:500px;
     background:#f5f5f5;
     border-radius:15px;
+    box-shadow:0 0 10px #ccc;
+
 }
+
 
 
 input{
@@ -45,21 +61,34 @@ input{
     width:90%;
     padding:12px;
     font-size:16px;
+    border:1px solid #ccc;
+    border-radius:8px;
 
 }
+
 
 
 button{
 
     margin-top:15px;
-    padding:12px 25px;
+    padding:12px 30px;
     background:#d71920;
     color:white;
     border:none;
     border-radius:8px;
+    font-size:16px;
     cursor:pointer;
 
 }
+
+
+
+button:hover{
+
+    background:#a00000;
+
+}
+
 
 
 #result{
@@ -67,41 +96,52 @@ button{
     margin:30px auto;
     width:90%;
     max-width:650px;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px #ddd;
 
 }
+
 
 
 table{
 
-width:100%;
-border-collapse:collapse;
+    width:100%;
+    border-collapse:collapse;
 
 }
 
-
-td,th{
-
-border:1px solid black;
-padding:10px;
-
-}
 
 
 th{
 
-background:#d71920;
-color:white;
+    background:#d71920;
+    color:white;
 
 }
+
+
+
+td,th{
+
+    border:1px solid #999;
+    padding:10px;
+
+}
+
 
 
 .footer{
 
-background:#d71920;
-color:white;
-padding:15px;
+    margin-top:40px;
+    background:#d71920;
+    color:white;
+    padding:15px;
 
 }
+
+
 
 </style>
 
@@ -112,25 +152,35 @@ padding:15px;
 <body>
 
 
+
 <div class="header">
+
 
 <img src="logo.png" class="logo">
 
+
 <h1>A2Z Technical Institute</h1>
 
-<p>ISO Examination Result Portal</p>
+
+<p>ISO Examination Results Portal</p>
+
 
 </div>
+
+
 
 
 
 <div class="container">
 
 
-<h2>Check Result</h2>
+<h2>Check Your Result</h2>
 
 
-<input id="admission" placeholder="Enter Admission Number">
+<input 
+type="text" 
+id="admission"
+placeholder="Enter Admission Number">
 
 
 <br>
@@ -147,25 +197,38 @@ Search Result
 
 
 
-<div id="result"></div>
 
 
-
-<div class="footer">
-
-© A2Z Technical Institute
+<div id="result">
 
 </div>
 
 
 
+
+
+<div class="footer">
+
+© 2026 A2Z Technical Institute
+
+</div>
+
+
+
+
+
+<!-- PDF Library -->
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 
-<script src="./script.js"></script>
+<!-- Main JavaScript -->
+
+<script src="script.js"></script>
 
 
 
 </body>
+
 
 </html>
