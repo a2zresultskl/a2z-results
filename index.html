@@ -3,94 +3,63 @@
 
 <head>
 
-<title>A2Z Technical Institute - ISO Examination Results</title>
+<title>A2Z Technical Institute - Result Portal</title>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 
 <style>
 
 body{
     margin:0;
-    font-family:Arial, sans-serif;
-    background:#ffffff;
-    color:#333;
+    font-family:Arial;
+    background:white;
     text-align:center;
 }
 
 
 .header{
-
     background:#d71920;
     color:white;
     padding:25px;
-
 }
 
 
 .logo{
-
     width:100px;
     height:100px;
-    object-fit:contain;
-
 }
-
-
-.header h1{
-
-    margin:10px 0;
-
-}
-
 
 
 .container{
-
     margin:40px auto;
+    padding:25px;
     width:90%;
     max-width:500px;
     background:#f5f5f5;
-    padding:30px;
     border-radius:15px;
-    box-shadow:0 0 10px #ccc;
-
 }
-
 
 
 input{
 
     width:90%;
     padding:12px;
-    margin:15px;
-    border:1px solid #ddd;
-    border-radius:8px;
     font-size:16px;
 
 }
-
 
 
 button{
 
+    margin-top:15px;
+    padding:12px 25px;
     background:#d71920;
     color:white;
-    padding:12px 30px;
     border:none;
     border-radius:8px;
-    font-size:16px;
     cursor:pointer;
 
 }
-
-
-button:hover{
-
-    background:#a00000;
-
-}
-
 
 
 #result{
@@ -98,51 +67,41 @@ button:hover{
     margin:30px auto;
     width:90%;
     max-width:650px;
-    background:white;
-    padding:25px;
-    border-radius:10px;
-    box-shadow:0 0 10px #ddd;
 
 }
-
 
 
 table{
 
-    width:100%;
-    border-collapse:collapse;
+width:100%;
+border-collapse:collapse;
 
 }
-
-
-
-th{
-
-    background:#d71920;
-    color:white;
-
-}
-
 
 
 td,th{
 
-    padding:12px;
-    border:1px solid #ddd;
+border:1px solid black;
+padding:10px;
 
 }
 
+
+th{
+
+background:#d71920;
+color:white;
+
+}
 
 
 .footer{
 
-    margin-top:40px;
-    padding:15px;
-    background:#d71920;
-    color:white;
+background:#d71920;
+color:white;
+padding:15px;
 
 }
-
 
 </style>
 
@@ -150,38 +109,28 @@ td,th{
 </head>
 
 
-
 <body>
-
 
 
 <div class="header">
 
-
 <img src="logo.png" class="logo">
-
 
 <h1>A2Z Technical Institute</h1>
 
-<p>ISO Examination Results Portal</p>
-
+<p>ISO Examination Result Portal</p>
 
 </div>
-
-
 
 
 
 <div class="container">
 
 
-<h2>Check Your Result</h2>
+<h2>Check Result</h2>
 
 
-<input 
-type="text" 
-id="admission"
-placeholder="Enter Admission Number">
+<input id="admission" placeholder="Enter Admission Number">
 
 
 <br>
@@ -198,38 +147,25 @@ Search Result
 
 
 
-
-
-<div id="result">
-
-</div>
-
-
+<div id="result"></div>
 
 
 
 <div class="footer">
 
-© 2026 A2Z Technical Institute
+© A2Z Technical Institute
 
 </div>
 
 
 
-
-
-<!-- PDF Download Library -->
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 
-<!-- Main Script -->
-
-<script src="script.js"></script>
+<script src="./script.js"></script>
 
 
 
 </body>
-
 
 </html>
