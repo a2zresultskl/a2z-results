@@ -4,14 +4,22 @@
 <head>
 
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+
 <title>A2Z Technical Institute | Result Portal</title>
+
 
 <link rel="stylesheet" href="style.css">
 
 
+<!-- Google Sheet CSV Reader -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+
+<!-- PDF Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
@@ -22,41 +30,50 @@
 <body>
 
 
-<div class="top-header">
+
+<header class="top-header">
 
 
 <div class="logo-box">
 
-<img src="logo.png">
+<img src="logo.png" alt="A2Z Logo">
 
 </div>
+
 
 
 <h1>A2Z Technical Institute</h1>
 
+
 <p>ISO Examination Result Portal</p>
 
 
-</div>
+
+</header>
 
 
 
 
-<div class="main-container">
+
+<main class="main-container">
 
 
-<div class="search-card">
+
+<section class="search-card">
 
 
 <h2>Check Your Result</h2>
 
-<p>Enter your admission number to view result</p>
+
+<p>Enter your admission number</p>
+
 
 
 <input 
 type="text"
 id="admission"
 placeholder="Enter Admission Number">
+
 
 
 <button onclick="searchResult()">
@@ -66,7 +83,10 @@ VIEW RESULT
 </button>
 
 
-</div>
+
+</section>
+
+
 
 
 
@@ -74,22 +94,26 @@ VIEW RESULT
 
 
 
-</div>
+
+</main>
+
 
 
 
 
 <footer>
 
-<div>
 
 <h3>A2Z Technical Institute</h3>
 
-<p>Quality Education | Skill Development | Excellence</p>
+<p>
+Quality Education | Skill Development | Excellence
+</p>
 
-</div>
 
 </footer>
+
+
 
 
 
