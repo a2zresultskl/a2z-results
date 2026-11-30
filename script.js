@@ -1,15 +1,21 @@
-const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvlrpdF5_nI0geq4NVaSRIExN63Ic_y1PBU7iHrDXXzELi6_S8YhrUK9u_PpKi_4MP28UMV8gcv8Bv/pub?output=csv";
+const sheetURL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vRvlrpdF5_nI0geq4NVaSRIExN63Ic_y1PBU7iHrDXXzELi6_S8YhrUK9u_PpKi_4MP28UMV8gcv8Bv/pub?output=csv";
+
 
 
 function searchResult(){
 
-let admission = document.getElementById("admission").value.trim();
+
+let admission=document.getElementById("admission").value.trim();
 
 
 if(admission==""){
+
 alert("Enter Admission Number");
 return;
+
 }
+
 
 
 fetch(sheetURL)
@@ -20,16 +26,19 @@ fetch(sheetURL)
 
 
 let rows=data.split("\n");
+
 let results=[];
+
 
 
 rows.forEach((row,index)=>{
 
 
-if(index==0) return;
+if(index==0)return;
 
 
 let col=row.split(",");
+
 
 
 if(col[1].trim()==admission){
@@ -57,6 +66,7 @@ status:col[6]
 if(results.length==0){
 
 document.getElementById("result").innerHTML=
+
 "<h3>No Result Found</h3>";
 
 return;
@@ -65,35 +75,34 @@ return;
 
 
 
-let output=`
+
+let html=`
 
 
 <div id="downloadArea">
 
 
-<img src="logo.png" width="100">
+<img src="logo.png" width="80">
 
 
 <h2>A2Z Technical Institute</h2>
 
 <h3>ISO Examination Result</h3>
 
-<hr>
-
-
-<p><b>Name:</b> ${results[0].name}</p>
-
-<p><b>Admission Number:</b> ${admission}</p>
-
-<p><b>Course:</b> ${results[0].course}</p>
-
-<p><b>Exam Date:</b> ${results[0].date}</p>
-
 
 <hr>
 
 
-<table border="1" width="100%" cellspacing="0">
+<p><b>Name:</b>${results[0].name}</p>
+
+<p><b>Admission No:</b>${admission}</p>
+
+<p><b>Course:</b>${results[0].course}</p>
+
+<p><b>Exam Date:</b>${results[0].date}</p>
+
+
+<table>
 
 
 <tr>
@@ -105,22 +114,23 @@ let output=`
 </tr>
 
 
+
 `;
 
 
 
-results.forEach(item=>{
+results.forEach(r=>{
 
 
-output+=`
+html+=`
 
 <tr>
 
-<td>${item.slno}</td>
+<td>${r.slno}</td>
 
-<td>${item.subject}</td>
+<td>${r.subject}</td>
 
-<td>${item.status}</td>
+<td>${r.status}</td>
 
 </tr>
 
@@ -132,15 +142,13 @@ output+=`
 
 
 
-output+=`
+html+=`
 
 </table>
 
 
 </div>
 
-
-<br>
 
 
 <button onclick="downloadResult()">
@@ -154,7 +162,8 @@ Download Result
 
 
 
-document.getElementById("result").innerHTML=output;
+document.getElementById("result").innerHTML=html;
+
 
 
 });
@@ -165,55 +174,35 @@ document.getElementById("result").innerHTML=output;
 
 
 
-
 function downloadResult(){
 
 
 let element=document.getElementById("downloadArea");
 
 
-if(!element){
 
-alert("Result not available");
+html2pdf()
 
-return;
-
-}
-
-
-
-let options={
+.set({
 
 margin:10,
 
 filename:"A2Z_Result.pdf",
 
-image:{
-type:"jpeg",
-quality:1
-},
-
 html2canvas:{
-scale:3
+scale:2
 },
 
 jsPDF:{
-unit:"mm",
-format:"a4",
-orientation:"portrait"
+format:"a4"
 }
 
-};
-
-
-
-html2pdf()
+})
 
 .from(element)
 
-.set(options)
-
 .save();
+
 
 
 }
