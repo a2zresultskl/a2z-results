@@ -1,0 +1,137 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f3f5f7;
+}
+
+header{
+    background:#c8102e;
+    color:#fff;
+    text-align:center;
+    padding:30px 20px;
+}
+
+.logo{
+    width:90px;
+    margin-bottom:10px;
+}
+
+header h1{
+    margin-bottom:8px;
+}
+
+.search-box{
+    background:#fff;
+    width:90%;
+    max-width:500px;
+    margin:30px auto;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.search-box h2{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    background:#c8102e;
+    color:#fff;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#990000;
+}
+
+#result{
+    width:95%;
+    max-width:850px;
+    margin:30px auto;
+}
+
+.result-card{
+    background:#fff;
+    border-radius:10px;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.result-card h2,
+.result-card h3{
+    text-align:center;
+}
+
+.student-info{
+    margin:20px 0;
+    line-height:2;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#c8102e;
+    color:white;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+.pass{
+    color:green;
+    font-weight:bold;
+}
+
+.fail{
+    color:red;
+    font-weight:bold;
+}
+
+.download-btn{
+    margin-top:20px;
+}
+
+footer{
+    margin-top:40px;
+    background:#c8102e;
+    color:#fff;
+    text-align:center;
+    padding:15px;
+}
+
+@media(max-width:600px){
+
+table{
+    font-size:13px;
+}
+
+header h1{
+    font-size:24px;
+}
+
+}
