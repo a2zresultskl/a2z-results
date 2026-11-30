@@ -1,280 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>A2Z Technical Institute - Result Portal</title>
 
-<title>A2Z Technical Institute Result Portal</title>
+<link rel="stylesheet" href="style.css">
 
+<!-- Papa Parse -->
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 
+<!-- html2canvas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
-<style>
-
-body{
-
-    margin:0;
-    font-family:Arial, sans-serif;
-    background:#ffffff;
-    text-align:center;
-
-}
-
-
-
-.header{
-
-    background:#d71920;
-    color:white;
-    padding:25px;
-
-}
-
-
-
-.logo{
-
-    width:100px;
-    height:100px;
-    object-fit:contain;
-
-}
-
-
-
-.container{
-
-    width:90%;
-    max-width:500px;
-    margin:40px auto;
-    padding:30px;
-
-    background:#f5f5f5;
-
-    border-radius:15px;
-
-    box-shadow:0 0 10px #ccc;
-
-}
-
-
-
-input{
-
-    width:90%;
-    padding:12px;
-
-    font-size:16px;
-
-    border-radius:8px;
-
-    border:1px solid #aaa;
-
-}
-
-
-
-button{
-
-    margin-top:15px;
-
-    padding:12px 30px;
-
-    background:#d71920;
-
-    color:white;
-
-    border:none;
-
-    border-radius:8px;
-
-    font-size:16px;
-
-    cursor:pointer;
-
-}
-
-
-
-button:hover{
-
-    background:#990000;
-
-}
-
-
-
-#result{
-
-    width:90%;
-    max-width:700px;
-
-    margin:30px auto;
-
-}
-
-
-
-#downloadArea{
-
-    background:white;
-
-    padding:30px;
-
-    color:black;
-
-}
-
-
-
-table{
-
-    width:100%;
-
-    border-collapse:collapse;
-
-    margin-top:20px;
-
-}
-
-
-
-th{
-
-    background:#d71920;
-
-    color:white;
-
-}
-
-
-
-td,th{
-
-    border:1px solid black;
-
-    padding:10px;
-
-}
-
-
-
-.footer{
-
-    margin-top:40px;
-
-    background:#d71920;
-
-    color:white;
-
-    padding:15px;
-
-}
-
-
-</style>
-
-
+<!-- jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 </head>
 
-
-
 <body>
 
-
-
-
-<div class="header">
-
+<header>
 
 <img src="logo.png" class="logo">
 
-
 <h1>A2Z Technical Institute</h1>
-
 
 <p>ISO Examination Result Portal</p>
 
+</header>
 
-</div>
-
-
-
-
-
-<div class="container">
-
+<div class="search-box">
 
 <h2>Check Your Result</h2>
 
-
-
-<input 
-
+<input
 type="text"
-
 id="admission"
-
 placeholder="Enter Admission Number">
 
-
-
-<br>
-
-
-
 <button onclick="searchResult()">
-
 Search Result
-
 </button>
 
-
-
 </div>
 
+<div id="result"></div>
 
-
-
-
-<div id="result">
-
-</div>
-
-
-
-
-
-<div class="footer">
-
+<footer>
 
 © 2026 A2Z Technical Institute
 
-
-</div>
-
-
-
-
-
-<!-- PDF Download Library -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
-
-
-<!-- Main JS -->
+</footer>
 
 <script src="script.js"></script>
 
-
-
-
 </body>
-
-
 </html>
