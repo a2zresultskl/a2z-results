@@ -12,33 +12,51 @@
 
 body{
     margin:0;
-    font-family:Arial;
-    background:#111;
-    color:white;
+    font-family:Arial, sans-serif;
+    background:#ffffff;
+    color:#333;
     text-align:center;
 }
 
 
+/* Header */
+
 .header{
-    background:#c9a227;
-    color:black;
+
+    background:#d71920;
+    color:white;
     padding:25px;
+
 }
 
 
 .logo{
+
     width:100px;
+    height:100px;
+    object-fit:contain;
+
 }
 
+
+.header h1{
+
+    margin:10px 0;
+
+}
+
+
+/* Search Box */
 
 .container{
 
     margin:40px auto;
     width:90%;
     max-width:500px;
-    background:#222;
+    background:#f5f5f5;
     padding:30px;
     border-radius:15px;
+    box-shadow:0 0 10px #ccc;
 
 }
 
@@ -47,41 +65,56 @@ input{
 
     width:90%;
     padding:12px;
-    margin:10px;
+    margin:15px;
+    border:1px solid #ddd;
     border-radius:8px;
-    border:none;
+    font-size:16px;
 
 }
+
 
 
 button{
 
-    background:#c9a227;
-    color:black;
-    padding:12px 25px;
+    background:#d71920;
+    color:white;
+    padding:12px 30px;
     border:none;
     border-radius:8px;
+    font-size:16px;
     cursor:pointer;
-    font-weight:bold;
 
 }
 
+
+
+button:hover{
+
+    background:#a80000;
+
+}
+
+
+
+/* Result Area */
 
 #result{
 
     margin:30px auto;
     width:90%;
-    max-width:600px;
+    max-width:650px;
     background:white;
-    color:black;
-    padding:20px;
+    color:#222;
+    padding:25px;
     border-radius:10px;
+    box-shadow:0 0 10px #ddd;
 
 }
 
 
 table{
 
+    width:100%;
     border-collapse:collapse;
 
 }
@@ -89,17 +122,29 @@ table{
 
 th{
 
-    background:#c9a227;
+    background:#d71920;
+    color:white;
 
 }
 
 
 td,th{
 
-    padding:10px;
+    padding:12px;
+    border:1px solid #ddd;
 
 }
 
+
+
+.footer{
+
+    margin-top:40px;
+    padding:15px;
+    background:#d71920;
+    color:white;
+
+}
 
 
 </style>
@@ -108,8 +153,8 @@ td,th{
 </head>
 
 
-
 <body>
+
 
 
 <div class="header">
@@ -155,7 +200,18 @@ Search Result
 
 
 
+
 <div id="result">
+
+
+</div>
+
+
+
+
+<div class="footer">
+
+© 2026 A2Z Technical Institute
 
 </div>
 
@@ -167,6 +223,4 @@ Search Result
 
 </body>
 
-
 </html>
-
