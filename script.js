@@ -33,16 +33,6 @@ function searchResult(){
             let col = row.split(",");
 
 
-            // Sheet Format
-            // 0 - Sl No
-            // 1 - Admission No
-            // 2 - Name
-            // 3 - Course
-            // 4 - Exam Date
-            // 5 - Subject
-            // 6 - Result
-
-
             if(col[1].trim()==admission){
 
 
@@ -194,8 +184,9 @@ function downloadResult(){
     }
 
 
+    let htmlContent = `
 
-    let fileContent = `
+    <!DOCTYPE html>
 
     <html>
 
@@ -209,8 +200,15 @@ function downloadResult(){
     body{
 
         font-family:Arial;
-        text-align:center;
         padding:30px;
+        text-align:center;
+
+    }
+
+
+    img{
+
+        width:80px;
 
     }
 
@@ -223,18 +221,18 @@ function downloadResult(){
     }
 
 
-    th,td{
-
-        border:1px solid black;
-        padding:10px;
-
-    }
-
-
     th{
 
         background:#d71920;
         color:white;
+
+    }
+
+
+    th,td{
+
+        border:1px solid black;
+        padding:10px;
 
     }
 
@@ -261,10 +259,9 @@ function downloadResult(){
 
 
     let blob = new Blob(
-        [fileContent],
-        {type:"application/msword"}
+        [htmlContent],
+        {type:"text/html"}
     );
-
 
 
     let link = document.createElement("a");
@@ -273,11 +270,16 @@ function downloadResult(){
     link.href = URL.createObjectURL(blob);
 
 
-    link.download = "A2Z_Result.doc";
+    link.download = "A2Z_Result.html";
+
+
+    document.body.appendChild(link);
 
 
     link.click();
 
+
+    document.body.removeChild(link);
 
 
 }
