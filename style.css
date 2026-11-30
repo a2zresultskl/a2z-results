@@ -2,43 +2,32 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:"Segoe UI", Arial, sans-serif;
+    font-family:"Segoe UI",Arial,sans-serif;
 }
 
 
 body{
 
-    min-height:100vh;
+    background:#f4f6f9;
 
-    background:
-    linear-gradient(
-    135deg,
-    #f8f8f8,
-    #eeeeee
-    );
+    color:#222;
 
 }
 
 
-
-/* TOP HEADER */
+/* HEADER */
 
 .top-header{
 
-    background:
-    linear-gradient(
-    135deg,
-    #8b0000,
-    #e21b23
-    );
+    background:linear-gradient(135deg,#a00000,#e21b23);
 
     color:white;
 
     text-align:center;
 
-    padding:45px 20px;
+    padding:35px 20px;
 
-    box-shadow:0 8px 25px rgba(0,0,0,.25);
+    box-shadow:0 5px 20px rgba(0,0,0,0.25);
 
 }
 
@@ -46,19 +35,17 @@ body{
 
 .logo-box img{
 
-    width:110px;
+    width:100px;
 
-    height:110px;
+    height:100px;
 
     object-fit:contain;
 
     background:white;
 
-    padding:10px;
+    padding:8px;
 
     border-radius:50%;
-
-    box-shadow:0 5px 15px rgba(0,0,0,.3);
 
 }
 
@@ -66,11 +53,11 @@ body{
 
 .top-header h1{
 
-    margin-top:18px;
+    margin-top:15px;
 
-    font-size:34px;
+    font-size:32px;
 
-    letter-spacing:.5px;
+    font-weight:700;
 
 }
 
@@ -82,8 +69,6 @@ body{
 
     font-size:17px;
 
-    opacity:.9;
-
 }
 
 
@@ -92,38 +77,37 @@ body{
 
 /* MAIN */
 
-
 .main-container{
 
     width:92%;
 
     max-width:900px;
 
-    margin:45px auto;
+    margin:40px auto;
 
 }
 
 
 
-/* SEARCH CARD */
 
+
+/* SEARCH CARD */
 
 .search-card{
 
     background:white;
 
-    padding:40px;
-
     max-width:500px;
 
     margin:auto;
 
-    text-align:center;
+    padding:35px;
 
     border-radius:20px;
 
-    box-shadow:
-    0 15px 35px rgba(0,0,0,.15);
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
 
 }
 
@@ -155,9 +139,9 @@ input{
 
     padding:15px;
 
-    border-radius:10px;
-
     border:2px solid #ddd;
+
+    border-radius:10px;
 
     font-size:16px;
 
@@ -181,24 +165,17 @@ button{
 
     width:100%;
 
-    margin-top:20px;
+    margin-top:18px;
 
     padding:15px;
-
-    background:
-
-    linear-gradient(
-    135deg,
-    #b30000,
-    #e21b23
-    );
-
-
-    color:white;
 
     border:none;
 
     border-radius:10px;
+
+    background:linear-gradient(135deg,#b30000,#e21b23);
+
+    color:white;
 
     font-size:16px;
 
@@ -206,25 +183,19 @@ button{
 
     cursor:pointer;
 
-    transition:.3s;
-
 }
 
 
 
 button:hover{
 
-    transform:translateY(-2px);
-
-    box-shadow:0 8px 15px rgba(0,0,0,.25);
+    opacity:.9;
 
 }
 
 
 
-
-
-/* RESULT */
+/* RESULT CARD */
 
 
 .result-card{
@@ -233,24 +204,29 @@ button:hover{
 
     background:white;
 
-    padding:40px;
+    padding:35px;
 
     border-radius:20px;
 
-    box-shadow:
-    0 15px 35px rgba(0,0,0,.15);
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
 
-    border-top:8px solid #e21b23;
+    border-top:7px solid #e21b23;
 
 }
 
 
 
-.result-card img{
+.result-logo{
+
+    width:80px;
+
+    height:80px;
+
+    object-fit:contain;
 
     display:block;
 
-    margin:auto;
+    margin:0 auto 15px;
 
 }
 
@@ -262,7 +238,7 @@ button:hover{
 
     color:#b30000;
 
-    margin-top:15px;
+    font-size:25px;
 
 }
 
@@ -272,7 +248,7 @@ button:hover{
 
     text-align:center;
 
-    margin-bottom:30px;
+    margin:10px 0 25px;
 
 }
 
@@ -302,9 +278,9 @@ table{
 
     width:100%;
 
-    margin-top:30px;
-
     border-collapse:collapse;
+
+    margin-top:25px;
 
 }
 
@@ -322,7 +298,7 @@ th{
 
 td,th{
 
-    padding:14px;
+    padding:12px;
 
     border:1px solid #ddd;
 
@@ -352,7 +328,15 @@ td,th{
 
 
 
+
+
 .download-btn{
+
+    max-width:850px;
+
+    display:block;
+
+    margin:20px auto;
 
     background:#222;
 
@@ -362,7 +346,7 @@ td,th{
 
 .download-btn:hover{
 
-    background:#000;
+    background:black;
 
 }
 
@@ -375,6 +359,8 @@ td,th{
 
 footer{
 
+    margin-top:60px;
+
     background:#111;
 
     color:white;
@@ -383,11 +369,21 @@ footer{
 
     padding:25px;
 
-    margin-top:60px;
+}
+
+
+
+footer h3{
+
+    margin-bottom:8px;
 
 }
 
 
+
+
+
+/* MOBILE */
 
 
 @media(max-width:600px){
@@ -395,7 +391,7 @@ footer{
 
 .top-header h1{
 
-    font-size:25px;
+    font-size:24px;
 
 }
 
