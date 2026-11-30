@@ -6,53 +6,43 @@ function searchResult(){
 let admission = document.getElementById("admission").value.trim();
 
 
-if(admission === ""){
-    alert("Please enter Admission Number");
-    return;
+if(admission==""){
+alert("Enter Admission Number");
+return;
 }
 
 
 fetch(sheetURL)
 
-.then(response => response.text())
+.then(res=>res.text())
 
-.then(data => {
+.then(data=>{
 
 
-let rows = data.split("\n");
-let results = [];
+let rows=data.split("\n");
+let results=[];
 
 
 rows.forEach((row,index)=>{
 
 
-if(index === 0) return;
+if(index==0) return;
 
 
-let col = row.split(",");
+let col=row.split(",");
 
 
-// Sheet Format
-// 0 - Sl No
-// 1 - Admission No
-// 2 - Name
-// 3 - Course
-// 4 - Exam Date
-// 5 - Subject
-// 6 - Result
-
-
-if(col[1].trim() === admission){
+if(col[1].trim()==admission){
 
 
 results.push({
 
-slno: col[0],
-name: col[2],
-course: col[3],
-date: col[4],
-subject: col[5],
-status: col[6]
+slno:col[0],
+name:col[2],
+course:col[3],
+date:col[4],
+subject:col[5],
+status:col[6]
 
 });
 
@@ -64,9 +54,9 @@ status: col[6]
 
 
 
-if(results.length === 0){
+if(results.length==0){
 
-document.getElementById("result").innerHTML =
+document.getElementById("result").innerHTML=
 "<h3>No Result Found</h3>";
 
 return;
@@ -75,19 +65,18 @@ return;
 
 
 
-let output = `
+let output=`
 
 
 <div id="downloadArea">
 
 
-<img src="logo.png" width="90">
+<img src="logo.png" width="100">
 
 
 <h2>A2Z Technical Institute</h2>
 
-<h3>ISO Examination Results</h3>
-
+<h3>ISO Examination Result</h3>
 
 <hr>
 
@@ -96,7 +85,7 @@ let output = `
 
 <p><b>Admission Number:</b> ${admission}</p>
 
-<p><b>Course Name:</b> ${results[0].course}</p>
+<p><b>Course:</b> ${results[0].course}</p>
 
 <p><b>Exam Date:</b> ${results[0].date}</p>
 
@@ -104,19 +93,14 @@ let output = `
 <hr>
 
 
-<h3>Subject Results</h3>
-
-
-<table border="1" width="100%" cellpadding="10">
+<table border="1" width="100%" cellspacing="0">
 
 
 <tr>
 
 <th>Sl No</th>
-
 <th>Subject</th>
-
-<th>Status</th>
+<th>Result</th>
 
 </tr>
 
@@ -124,10 +108,11 @@ let output = `
 `;
 
 
+
 results.forEach(item=>{
 
 
-output += `
+output+=`
 
 <tr>
 
@@ -139,13 +124,15 @@ output += `
 
 </tr>
 
+
 `;
+
 
 });
 
 
-output += `
 
+output+=`
 
 </table>
 
@@ -166,7 +153,8 @@ Download Result
 `;
 
 
-document.getElementById("result").innerHTML = output;
+
+document.getElementById("result").innerHTML=output;
 
 
 });
@@ -181,28 +169,38 @@ document.getElementById("result").innerHTML = output;
 function downloadResult(){
 
 
-let element = document.getElementById("downloadArea");
+let element=document.getElementById("downloadArea");
 
 
-let option = {
+if(!element){
+
+alert("Result not available");
+
+return;
+
+}
+
+
+
+let options={
 
 margin:10,
 
-filename:'A2Z_Exam_Result.pdf',
+filename:"A2Z_Result.pdf",
 
 image:{
-type:'jpeg',
-quality:0.98
+type:"jpeg",
+quality:1
 },
 
 html2canvas:{
-scale:2
+scale:3
 },
 
 jsPDF:{
-unit:'mm',
-format:'a4',
-orientation:'portrait'
+unit:"mm",
+format:"a4",
+orientation:"portrait"
 }
 
 };
@@ -211,9 +209,9 @@ orientation:'portrait'
 
 html2pdf()
 
-.set(option)
-
 .from(element)
+
+.set(options)
 
 .save();
 
