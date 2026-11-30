@@ -3,168 +3,175 @@ const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvlrpdF5_nI0g
 
 function searchResult(){
 
-let admission = document.getElementById("admission").value.trim();
+    let admission = document.getElementById("admission").value.trim();
 
 
-if(admission==""){
-alert("Enter Admission Number");
-return;
+    if(admission === ""){
+
+        alert("Enter Admission Number");
+        return;
+
+    }
+
+
+    fetch(sheetURL)
+
+    .then(response => response.text())
+
+    .then(data => {
+
+
+        let rows = data.split("\n");
+
+        let results = [];
+
+
+
+        rows.forEach((row,index)=>{
+
+
+            if(index === 0) return;
+
+
+            let col = row.split(",");
+
+
+
+            if(col[1].trim() === admission){
+
+
+                results.push({
+
+                    slno: col[0],
+                    name: col[2],
+                    course: col[3],
+                    date: col[4],
+                    subject: col[5],
+                    status: col[6]
+
+                });
+
+
+            }
+
+
+        });
+
+
+
+        if(results.length === 0){
+
+            document.getElementById("result").innerHTML =
+            "<h3>No Result Found</h3>";
+
+            return;
+
+        }
+
+
+
+        let output = `
+
+
+        <div id="downloadArea">
+
+
+        <img src="logo.png" width="90">
+
+
+        <h2>A2Z Technical Institute</h2>
+
+        <h3>ISO Examination Result</h3>
+
+
+        <hr>
+
+
+        <p><b>Name:</b> ${results[0].name}</p>
+
+        <p><b>Admission Number:</b> ${admission}</p>
+
+        <p><b>Course:</b> ${results[0].course}</p>
+
+        <p><b>Exam Date:</b> ${results[0].date}</p>
+
+
+
+        <table border="1" width="100%" cellspacing="0">
+
+
+        <tr>
+
+        <th>Sl No</th>
+
+        <th>Subject</th>
+
+        <th>Result</th>
+
+        </tr>
+
+
+        `;
+
+
+
+        results.forEach(item=>{
+
+
+            output += `
+
+
+            <tr>
+
+            <td>${item.slno}</td>
+
+            <td>${item.subject}</td>
+
+            <td>${item.status}</td>
+
+            </tr>
+
+
+            `;
+
+
+        });
+
+
+
+        output += `
+
+
+        </table>
+
+
+        </div>
+
+
+        <br>
+
+
+        <button onclick="downloadResult()">
+
+        Download Result
+
+        </button>
+
+
+        `;
+
+
+
+        document.getElementById("result").innerHTML = output;
+
+
+    });
+
+
 }
 
 
-fetch(sheetURL)
 
-.then(response=>response.text())
-
-.then(data=>{
-
-
-let rows=data.split("\n");
-
-let results=[];
-
-
-rows.forEach((row,index)=>{
-
-
-if(index==0)return;
-
-
-let col=row.split(",");
-
-
-
-if(col[1].trim()==admission){
-
-
-results.push({
-
-slno:col[0],
-name:col[2],
-course:col[3],
-date:col[4],
-subject:col[5],
-status:col[6]
-
-});
-
-
-}
-
-
-});
-
-
-
-if(results.length==0){
-
-document.getElementById("result").innerHTML=
-"<h3>No Result Found</h3>";
-
-return;
-
-}
-
-
-
-let output=`
-
-
-<div id="downloadArea">
-
-
-<img src="logo.png" width="90">
-
-
-<h2>A2Z Technical Institute</h2>
-
-<h3>ISO Examination Result</h3>
-
-
-<hr>
-
-
-<p><b>Name:</b> ${results[0].name}</p>
-
-<p><b>Admission Number:</b> ${admission}</p>
-
-<p><b>Course:</b> ${results[0].course}</p>
-
-<p><b>Exam Date:</b> ${results[0].date}</p>
-
-
-
-<table border="1" width="100%" cellspacing="0">
-
-
-<tr>
-
-<th>Sl No</th>
-<th>Subject</th>
-<th>Result</th>
-
-</tr>
-
-
-
-`;
-
-
-
-results.forEach(item=>{
-
-
-output+=`
-
-<tr>
-
-<td>${item.slno}</td>
-
-<td>${item.subject}</td>
-
-<td>${item.status}</td>
-
-</tr>
-
-
-`;
-
-
-});
-
-
-
-output+=`
-
-</table>
-
-
-</div>
-
-
-<br>
-
-
-<button onclick="downloadResult()">
-
-Download Result
-
-</button>
-
-
-`;
-
-
-
-document.getElementById("result").innerHTML=output;
-
-
-
-});
-
-
-
-}
 
 
 
@@ -172,66 +179,66 @@ document.getElementById("result").innerHTML=output;
 function downloadResult(){
 
 
-let element=document.getElementById("downloadArea");
-
-
-if(element==null){
-
-alert("Result not available");
-return;
-
-}
+    let element = document.getElementById("downloadArea");
 
 
 
-let option={
+    if(element === null){
 
+        alert("Result not available");
+        return;
 
-margin:10,
-
-
-filename:"A2Z_Exam_Result.pdf",
-
-
-image:{
-
-type:"jpeg",
-
-quality:0.98
-
-},
-
-
-html2canvas:{
-
-scale:2
-
-},
-
-
-jsPDF:{
-
-unit:"mm",
-
-format:"a4",
-
-orientation:"portrait"
-
-}
-
-
-};
+    }
 
 
 
-html2pdf()
+    let options = {
 
-.set(option)
 
-.from(element)
+        margin: 10,
 
-.save();
 
+        filename: "A2Z_Exam_Result.pdf",
+
+
+        image: {
+
+            type: "jpeg",
+
+            quality: 0.98
+
+        },
+
+
+        html2canvas: {
+
+            scale: 2
+
+        },
+
+
+        jsPDF: {
+
+            unit: "mm",
+
+            format: "a4",
+
+            orientation: "portrait"
+
+        }
+
+
+    };
+
+
+
+    html2pdf()
+
+    .set(options)
+
+    .from(element)
+
+    .save();
 
 
 }
