@@ -172,12 +172,12 @@ document.getElementById("result").innerHTML=html;
 }
 
 
-
-
 function downloadResult(){
 
+    alert("Download button working");
 
-let element=document.getElementById("downloadArea");
+}
+
 
 
 
