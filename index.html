@@ -1,60 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>A2Z Technical Institute - Result Portal</title>
+<title>A2Z Technical Institute | Result Portal</title>
 
 <link rel="stylesheet" href="style.css">
 
-<!-- Papa Parse -->
-<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 
-<!-- html2canvas -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 
-<!-- jsPDF -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 
 </head>
 
+
 <body>
 
-<header>
 
-<img src="logo.png" class="logo">
+<div class="top-header">
+
+
+<div class="logo-box">
+
+<img src="logo.png">
+
+</div>
+
 
 <h1>A2Z Technical Institute</h1>
 
 <p>ISO Examination Result Portal</p>
 
-</header>
 
-<div class="search-box">
+</div>
+
+
+
+
+<div class="main-container">
+
+
+<div class="search-card">
+
 
 <h2>Check Your Result</h2>
 
-<input
+<p>Enter your admission number to view result</p>
+
+
+<input 
 type="text"
 id="admission"
 placeholder="Enter Admission Number">
 
+
 <button onclick="searchResult()">
-Search Result
+
+VIEW RESULT
+
 </button>
+
 
 </div>
 
+
+
 <div id="result"></div>
+
+
+
+</div>
+
+
+
 
 <footer>
 
-© 2026 A2Z Technical Institute
+<div>
+
+<h3>A2Z Technical Institute</h3>
+
+<p>Quality Education | Skill Development | Excellence</p>
+
+</div>
 
 </footer>
 
+
+
 <script src="script.js"></script>
 
+
 </body>
+
 </html>
