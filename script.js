@@ -187,14 +187,19 @@ function searchResult(){
 
 function downloadResult(){
 
+    let element = document.getElementById("downloadArea");
 
-    let result = document.getElementById("downloadArea").innerHTML;
+    if(!element){
+
+        alert("downloadArea not found");
+        return;
+
+    }
 
 
+    alert(element.innerText);
 
-    let printWindow = window.open("","_blank");
-
-
+}
 
     printWindow.document.write(`
 
