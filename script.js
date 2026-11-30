@@ -14,6 +14,7 @@ function searchResult(){
     }
 
 
+
     fetch(sheetURL)
 
     .then(response => response.text())
@@ -61,12 +62,15 @@ function searchResult(){
 
         if(results.length === 0){
 
+
             document.getElementById("result").innerHTML =
             "<h3>No Result Found</h3>";
 
             return;
 
+
         }
+
 
 
 
@@ -95,6 +99,9 @@ function searchResult(){
 
         <p><b>Exam Date:</b> ${results[0].date}</p>
 
+
+
+        <br>
 
 
         <table border="1" width="100%" cellspacing="0">
@@ -148,6 +155,7 @@ function searchResult(){
         </div>
 
 
+
         <br>
 
 
@@ -175,7 +183,6 @@ function searchResult(){
 
 
 
-
 function downloadResult(){
 
 
@@ -183,10 +190,13 @@ function downloadResult(){
 
 
 
-    if(element === null){
+    if(element == null){
+
 
         alert("Result not available");
+
         return;
+
 
     }
 
@@ -201,29 +211,42 @@ function downloadResult(){
         filename: "A2Z_Exam_Result.pdf",
 
 
-        image: {
 
-            type: "jpeg",
+        image:{
 
-            quality: 0.98
+
+            type:"jpeg",
+
+            quality:1
+
 
         },
 
 
-        html2canvas: {
 
-            scale: 2
+        html2canvas:{
+
+
+            scale:3,
+
+            useCORS:true,
+
+            allowTaint:true
+
 
         },
 
 
-        jsPDF: {
 
-            unit: "mm",
+        jsPDF:{
 
-            format: "a4",
 
-            orientation: "portrait"
+            unit:"mm",
+
+            format:"a4",
+
+            orientation:"portrait"
+
 
         }
 
@@ -232,13 +255,21 @@ function downloadResult(){
 
 
 
-    html2pdf()
+    setTimeout(()=>{
 
-    .set(options)
 
-    .from(element)
+        html2pdf()
 
-    .save();
+        .set(options)
+
+        .from(element)
+
+        .save();
+
+
+
+    },1000);
+
 
 
 }
