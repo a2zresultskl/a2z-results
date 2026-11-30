@@ -20,9 +20,7 @@ fetch(sheetURL)
 
 
 let rows = data.split("\n");
-
 let results = [];
-
 
 
 rows.forEach((row,index)=>{
@@ -34,19 +32,14 @@ if(index === 0) return;
 let col = row.split(",");
 
 
-
-/*
-Google Sheet Format
-
-0 - Sl No
-1 - Admission No
-2 - Name
-3 - Course
-4 - Exam Date
-5 - Subject
-6 - Result
-
-*/
+// Sheet Format
+// 0 - Sl No
+// 1 - Admission No
+// 2 - Name
+// 3 - Course
+// 4 - Exam Date
+// 5 - Subject
+// 6 - Result
 
 
 if(col[1].trim() === admission){
@@ -71,7 +64,6 @@ status: col[6]
 
 
 
-
 if(results.length === 0){
 
 document.getElementById("result").innerHTML =
@@ -87,6 +79,9 @@ let output = `
 
 
 <div id="downloadArea">
+
+
+<img src="logo.png" width="90">
 
 
 <h2>A2Z Technical Institute</h2>
@@ -126,16 +121,13 @@ let output = `
 </tr>
 
 
-
 `;
-
 
 
 results.forEach(item=>{
 
 
 output += `
-
 
 <tr>
 
@@ -147,12 +139,9 @@ output += `
 
 </tr>
 
-
 `;
 
-
 });
-
 
 
 output += `
@@ -162,7 +151,6 @@ output += `
 
 
 </div>
-
 
 
 <br>
@@ -178,9 +166,7 @@ Download Result
 `;
 
 
-
 document.getElementById("result").innerHTML = output;
-
 
 
 });
@@ -192,98 +178,44 @@ document.getElementById("result").innerHTML = output;
 
 
 
-
 function downloadResult(){
 
 
-let content = document.getElementById("downloadArea").innerHTML;
+let element = document.getElementById("downloadArea");
 
 
+let option = {
 
-let pdfWindow = window.open("", "", "width=800,height=900");
+margin:10,
 
+filename:'A2Z_Exam_Result.pdf',
 
-pdfWindow.document.write(`
+image:{
+type:'jpeg',
+quality:0.98
+},
 
+html2canvas:{
+scale:2
+},
 
-<html>
-
-<head>
-
-<title>A2Z Result</title>
-
-
-<style>
-
-
-body{
-
-font-family:Arial;
-
-padding:30px;
-
-text-align:center;
-
+jsPDF:{
+unit:'mm',
+format:'a4',
+orientation:'portrait'
 }
 
-
-table{
-
-width:100%;
-
-border-collapse:collapse;
-
-}
+};
 
 
 
-td,th{
+html2pdf()
 
-border:1px solid black;
+.set(option)
 
-padding:10px;
+.from(element)
 
-}
-
-
-th{
-
-background:#d71920;
-
-color:white;
-
-}
-
-
-</style>
-
-
-</head>
-
-
-<body>
-
-
-<h1>A2Z Technical Institute</h1>
-
-
-${content}
-
-
-</body>
-
-
-</html>
-
-
-`);
-
-
-pdfWindow.document.close();
-
-
-pdfWindow.print();
-
+.save();
 
 
 }
